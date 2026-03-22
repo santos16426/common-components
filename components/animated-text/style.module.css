@@ -1,0 +1,84 @@
+.viewport {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.swapViewport {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  min-height: 1em;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.swapWord {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.fadeWord {
+  animation-name: wordFade;
+  animation-fill-mode: both;
+}
+
+.blurWord {
+  animation-name: wordBlur;
+  animation-fill-mode: both;
+}
+
+.slideWord {
+  animation-name: wordSlide;
+  animation-fill-mode: both;
+}
+
+@keyframes wordFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wordBlur {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes wordSlide {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,108 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cd-wrapper-padding, 40px);
+  background: var(--cd-wrapper-bg, transparent);
+  font-family: var(--cd-font-family, ui-sans-serif, system-ui, sans-serif);
+  box-sizing: border-box;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cd-gap, 8px);
+}
+
+.expired {
+  font-size: var(--cd-number-size, 48px);
+  font-weight: var(--cd-font-weight, 700);
+  color: var(--cd-accent, #ff00cc);
+  text-align: center;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.number {
+  background: var(--cd-card-bg, #111111);
+  padding: 20px 24px;
+  border-radius: var(--cd-radius, 12px);
+  font-size: var(--cd-number-size, 48px);
+  font-weight: var(--cd-font-weight, 700);
+  color: var(--cd-number-color, #ffffff);
+  min-width: 80px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-variant-numeric: tabular-nums;
+}
+
+.numberMinimal {
+  background: transparent;
+  padding: 20px 8px;
+  border: none;
+  box-shadow: none;
+  min-width: auto;
+}
+
+.label {
+  font-size: var(--cd-label-size, 12px);
+  color: var(--cd-label-color, #888888);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: var(--cd-font-weight, 600);
+}
+
+.separator {
+  font-size: var(--cd-number-size, 48px);
+  color: var(--cd-accent, #ff00cc);
+  font-weight: var(--cd-font-weight, 700);
+  align-self: flex-start;
+  padding-top: 20px;
+  user-select: none;
+}
+
+.separatorPipe {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 28px;
+}
+
+.separatorPipe::before {
+  content: "";
+  width: 2px;
+  height: 100%;
+  background: var(--cd-accent, #ff00cc);
+  border-radius: 1px;
+}
+
+.separatorPipe span {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .number {
+    font-size: calc(var(--cd-number-size, 48px) * 0.6);
+    min-width: 50px;
+    padding: 12px 14px;
+  }
+
+  .numberMinimal {
+    padding: 12px 4px;
+  }
+
+  .row {
+    gap: calc(var(--cd-gap, 8px) * 0.5);
+  }
+
+  .separator {
+    font-size: calc(var(--cd-number-size, 48px) * 0.6);
+  }
+}

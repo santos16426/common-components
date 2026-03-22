@@ -1,0 +1,78 @@
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.container {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background-color: transparent;
+  font-family: var(--mt-font-family, ui-sans-serif, system-ui, sans-serif);
+  font-weight: var(--mt-font-weight, 600);
+  font-size: var(--mt-font-size, 16px);
+  line-height: var(--mt-line-height, 1.2);
+}
+
+.edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.wrap {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation-name: marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.text {
+  display: inline-block;
+  cursor: default;
+  transform-origin: center;
+}
+
+.separator {
+  display: inline-block;
+}
+
+@media (hover: hover) {
+  .pauseOnHover:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    transform: translateX(0);
+  }
+}
