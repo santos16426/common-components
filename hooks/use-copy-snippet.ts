@@ -16,12 +16,15 @@ const RESET_MS = 2000;
  * Clipboard helper for component showcase pages: copy generated JSX/code from a getter
  * so the snippet always reflects current props/state.
  */
-export function useCopySnippet(getSnippet: () => string): UseCopySnippetResult {
+export function useCopySnippet(
+  getSnippet: () => string | Promise<string>,
+): UseCopySnippetResult {
   const [status, setStatus] = useState<CopySnippetStatus>("idle");
 
   const copy = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(getSnippet());
+      const text = await Promise.resolve(getSnippet());
+      await navigator.clipboard.writeText(text);
       setStatus("copied");
       setTimeout(() => setStatus("idle"), RESET_MS);
     } catch {

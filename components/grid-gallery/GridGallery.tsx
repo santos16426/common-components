@@ -1,11 +1,42 @@
 import type { CSSProperties } from "react";
 
-import type {
-  GridGalleryItem,
-  GridGalleryProps,
-  GridScrollDirection,
-} from "./types";
 import styles from "./style.module.css";
+
+export interface GridGalleryItem {
+  id: string;
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt?: string;
+  href?: string;
+}
+
+export type GridOverlayStyle = "gradient" | "solid";
+
+export type GridHoverEffect = "none" | "zoom";
+
+export type GridScrollDirection = "alternating" | "down" | "up";
+
+export interface GridGalleryProps {
+  items: GridGalleryItem[];
+  columnCount?: number;
+  gapPx?: number;
+  borderRadiusPx?: number;
+  gridWidthPercent?: number;
+  heightPx?: number;
+  showTitle?: boolean;
+  showDescription?: boolean;
+  overlayStyle?: GridOverlayStyle;
+  gradientColor?: string;
+  gradientOpacityPercent?: number;
+  textColor?: string;
+  imageHoverEffect?: GridHoverEffect;
+  scrollDurationS?: number;
+  scrollDirection?: GridScrollDirection;
+  edgeFade?: boolean;
+  cardBackgroundColor?: string;
+  className?: string;
+}
 
 function parseHexColor(hex: string): [number, number, number] {
   const h = hex.replace("#", "").trim();
@@ -66,7 +97,7 @@ interface ColumnProps {
   showDescription: boolean;
   overlayBackground: string;
   textColor: string;
-  imageHoverEffect: GridGalleryProps["imageHoverEffect"];
+  imageHoverEffect: GridHoverEffect;
   cardBackgroundColor: string;
   edgeFade: boolean;
 }
@@ -158,22 +189,22 @@ function ScrollColumn({
 
 export function GridGallery({
   items,
-  columnCount,
-  gapPx,
-  borderRadiusPx,
-  gridWidthPercent,
-  heightPx,
-  showTitle,
-  showDescription,
-  overlayStyle,
-  gradientColor,
-  gradientOpacityPercent,
-  textColor,
-  imageHoverEffect,
-  scrollDurationS,
-  scrollDirection,
-  edgeFade,
-  cardBackgroundColor,
+  columnCount = 3,
+  gapPx = 20,
+  borderRadiusPx = 0,
+  gridWidthPercent = 100,
+  heightPx = 600,
+  showTitle = true,
+  showDescription = true,
+  overlayStyle = "gradient",
+  gradientColor = "#000000",
+  gradientOpacityPercent = 80,
+  textColor = "#ffffff",
+  imageHoverEffect = "zoom",
+  scrollDurationS = 100,
+  scrollDirection = "alternating",
+  edgeFade = true,
+  cardBackgroundColor = "#1a1a1a",
   className = "",
 }: GridGalleryProps) {
   const columns = chunkItems(items, columnCount);

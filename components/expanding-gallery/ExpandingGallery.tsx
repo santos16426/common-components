@@ -1,13 +1,59 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import type {
-  ExpandingGalleryProps,
-  GalleryTextAnimation,
-  ImageHoverEffect,
-} from "./types";
 import { useExpandingGalleryExpand } from "./hooks/use-expanding-gallery-expand";
 import styles from "./style.module.css";
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt?: string;
+  href?: string;
+}
+
+export type ImageHoverEffect =
+  | "none"
+  | "zoom"
+  | "grayscale"
+  | "brightness"
+  | "blur"
+  | "sepia";
+
+export type GalleryTextAnimation =
+  | "slideUp"
+  | "slideDown"
+  | "fadeIn"
+  | "scale"
+  | "none";
+
+export interface ExpandingGalleryProps {
+  items: GalleryItem[];
+  heightPx?: number;
+  gapPx?: number;
+  borderRadiusPx?: number;
+  containerWidthPercent?: number;
+  showOverlay?: boolean;
+  overlayColor?: string;
+  overlayOpacityPercent?: number;
+  showTitle?: boolean;
+  showDescription?: boolean;
+  expandedFlex?: number;
+  collapsedFlex?: number;
+  transitionDurationS?: number;
+  titleFontFamily?: string;
+  titleFontSizePx?: number;
+  titleFontWeight?: number;
+  titleColor?: string;
+  descriptionFontFamily?: string;
+  descriptionFontSizePx?: number;
+  descriptionFontWeight?: number;
+  descriptionColor?: string;
+  imageHoverEffect?: ImageHoverEffect;
+  textAnimation?: GalleryTextAnimation;
+  className?: string;
+}
 
 function parseHexColor(hex: string): [number, number, number] {
   const h = hex.replace("#", "").trim();
@@ -61,28 +107,28 @@ const WRAPPER_AMBIENT_MAP: Record<ImageHoverEffect, string | undefined> = {
 
 export function ExpandingGallery({
   items,
-  heightPx,
-  gapPx,
-  borderRadiusPx,
-  containerWidthPercent,
-  showOverlay,
-  overlayColor,
-  overlayOpacityPercent,
-  showTitle,
-  showDescription,
-  expandedFlex,
-  collapsedFlex,
-  transitionDurationS,
-  titleFontFamily,
-  titleFontSizePx,
-  titleFontWeight,
-  titleColor,
-  descriptionFontFamily,
-  descriptionFontSizePx,
-  descriptionFontWeight,
-  descriptionColor,
-  imageHoverEffect,
-  textAnimation,
+  heightPx = 200,
+  gapPx = 12,
+  borderRadiusPx = 24,
+  containerWidthPercent = 100,
+  showOverlay = true,
+  overlayColor = "#000000",
+  overlayOpacityPercent = 20,
+  showTitle = true,
+  showDescription = true,
+  expandedFlex = 3,
+  collapsedFlex = 0.5,
+  transitionDurationS = 0.8,
+  titleFontFamily = "'Courier New', Courier, monospace",
+  titleFontSizePx = 22,
+  titleFontWeight = 700,
+  titleColor = "#ffffff",
+  descriptionFontFamily = "'Courier New', Courier, monospace",
+  descriptionFontSizePx = 14,
+  descriptionFontWeight = 400,
+  descriptionColor = "#ffffff",
+  imageHoverEffect = "grayscale",
+  textAnimation = "slideUp",
   className = "",
 }: ExpandingGalleryProps) {
   const { expandedIndex, onColumnClick, onColumnKeyDown } =

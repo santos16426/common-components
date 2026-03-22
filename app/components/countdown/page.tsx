@@ -14,7 +14,8 @@ import {
   ShowcaseSectionTitle,
   useShowcaseView,
 } from "@/components/showcase";
-import { useCopySnippet } from "@/hooks/use-copy-snippet";
+import { useShowcaseFullCopy } from "@/hooks/use-showcase-full-copy";
+import { buildCountdownExampleBlock } from "@/lib/showcase-copy/countdown-clipboard";
 
 const FONT_STACKS = [
   { label: "Inter", value: "var(--font-inter), ui-sans-serif, sans-serif" },
@@ -66,72 +67,15 @@ export default function CountdownShowcasePage() {
     return f?.value ?? FONT_STACKS[0].value;
   }, [fontKey]);
 
-  const copySnippet = useCallback(() => {
-    const labelsLiteral = JSON.stringify(labels, null, 2);
-    return [
-      `import { Countdown } from "@/components/countdown/Countdown";`,
-      `import type { CountdownLabels } from "@/components/countdown/types";`,
-      ``,
-      `const labels: CountdownLabels = ${labelsLiteral};`,
-      ``,
-      `export function Example() {`,
-      `  return (`,
-      `    <Countdown`,
-      `      targetDateIso="${targetDateIso}"`,
-      `      expiredMessage={${JSON.stringify(expiredMessage)}}`,
-      `      labels={labels}`,
-      `      gapPx={${gapPx}}`,
-      `      showDays={${showDays}}`,
-      `      showHours={${showHours}}`,
-      `      showMinutes={${showMinutes}}`,
-      `      showSeconds={${showSeconds}}`,
-      `      showLabels={${showLabels}}`,
-      `      showSeparator={${showSeparator}}`,
-      `      separatorVariant="${separatorVariant}"`,
-      `      visualStyle="${visualStyle}"`,
-      `      fontFamily={${JSON.stringify(fontFamily)}}`,
-      `      fontWeight={${fontWeight}}`,
-      `      wrapperBackground="${wrapperBackground}"`,
-      `      cardBackground="${cardBackground}"`,
-      `      numberColor="${numberColor}"`,
-      `      labelColor="${labelColor}"`,
-      `      accentColor="${accentColor}"`,
-      `      numberSizePx={${numberSizePx}}`,
-      `      labelSizePx={${labelSizePx}}`,
-      `      borderRadiusPx={${borderRadiusPx}}`,
-      `      wrapperPaddingPx={${wrapperPaddingPx}}`,
-      `    />`,
-      `  );`,
-      `}`,
-    ].join("\n");
-  }, [
-    targetDateIso,
-    expiredMessage,
-    labels,
-    gapPx,
-    showDays,
-    showHours,
-    showMinutes,
-    showSeconds,
-    showLabels,
-    showSeparator,
-    separatorVariant,
-    visualStyle,
-    fontFamily,
-    fontWeight,
-    wrapperBackground,
-    cardBackground,
-    numberColor,
-    labelColor,
-    accentColor,
-    numberSizePx,
-    labelSizePx,
-    borderRadiusPx,
-    wrapperPaddingPx,
-  ]);
+  const buildExampleBlock = useCallback(
+    () => buildCountdownExampleBlock(targetDateIso),
+    [targetDateIso],
+  );
 
-  const { copy, isCopied } = useCopySnippet(copySnippet);
-  const codeExample = useMemo(() => copySnippet(), [copySnippet]);
+  const { codeExample, copy, isCopied } = useShowcaseFullCopy(
+    "countdown",
+    buildExampleBlock,
+  );
 
   function toggleRow(
     label: string,

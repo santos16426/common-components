@@ -14,7 +14,8 @@ import {
   ShowcaseSectionTitle,
   useShowcaseView,
 } from "@/components/showcase";
-import { useCopySnippet } from "@/hooks/use-copy-snippet";
+import { useShowcaseFullCopy } from "@/hooks/use-showcase-full-copy";
+import { buildExpandingGalleryExampleBlock } from "@/lib/showcase-copy/expanding-gallery-clipboard";
 
 const FONT_STACKS = [
   { label: "Courier New", value: "'Courier New', Courier, monospace" },
@@ -104,72 +105,15 @@ export default function ExpandingGalleryShowcasePage() {
     return f?.value ?? FONT_STACKS[0].value;
   }, [descriptionFontKey]);
 
-  const copySnippet = useCallback(() => {
-    const itemsLiteral = JSON.stringify(items, null, 2);
-    return [
-      `import { ExpandingGallery } from "@/components/expanding-gallery/ExpandingGallery";`,
-      `import type { GalleryItem } from "@/components/expanding-gallery/types";`,
-      ``,
-      `const items: GalleryItem[] = ${itemsLiteral};`,
-      ``,
-      `export function Example() {`,
-      `  return (`,
-      `    <ExpandingGallery`,
-      `      items={items}`,
-      `      heightPx={${heightPx}}`,
-      `      gapPx={${gapPx}}`,
-      `      borderRadiusPx={${borderRadiusPx}}`,
-      `      containerWidthPercent={${containerWidthPercent}}`,
-      `      showOverlay={${showOverlay}}`,
-      `      overlayColor="${overlayColor}"`,
-      `      overlayOpacityPercent={${overlayOpacityPercent}}`,
-      `      showTitle={${showTitle}}`,
-      `      showDescription={${showDescription}}`,
-      `      expandedFlex={${expandedFlex}}`,
-      `      collapsedFlex={${collapsedFlex}}`,
-      `      transitionDurationS={${transitionDurationS}}`,
-      `      titleFontFamily={${JSON.stringify(titleFontFamily)}}`,
-      `      titleFontSizePx={${titleFontSizePx}}`,
-      `      titleFontWeight={${titleFontWeight}}`,
-      `      titleColor="${titleColor}"`,
-      `      descriptionFontFamily={${JSON.stringify(descriptionFontFamily)}}`,
-      `      descriptionFontSizePx={${descriptionFontSizePx}}`,
-      `      descriptionFontWeight={${descriptionFontWeight}}`,
-      `      descriptionColor="${descriptionColor}"`,
-      `      imageHoverEffect="${imageHoverEffect}"`,
-      `      textAnimation="${textAnimation}"`,
-      `    />`,
-      `  );`,
-      `}`,
-    ].join("\n");
-  }, [
-    items,
-    heightPx,
-    gapPx,
-    borderRadiusPx,
-    containerWidthPercent,
-    showOverlay,
-    overlayColor,
-    overlayOpacityPercent,
-    showTitle,
-    showDescription,
-    expandedFlex,
-    collapsedFlex,
-    transitionDurationS,
-    titleFontFamily,
-    titleFontSizePx,
-    titleFontWeight,
-    titleColor,
-    descriptionFontFamily,
-    descriptionFontSizePx,
-    descriptionFontWeight,
-    descriptionColor,
-    imageHoverEffect,
-    textAnimation,
-  ]);
+  const buildExampleBlock = useCallback(
+    () => buildExpandingGalleryExampleBlock(items),
+    [items],
+  );
 
-  const { copy, isCopied } = useCopySnippet(copySnippet);
-  const codeExample = useMemo(() => copySnippet(), [copySnippet]);
+  const { codeExample, copy, isCopied } = useShowcaseFullCopy(
+    "expanding-gallery",
+    buildExampleBlock,
+  );
 
   function updateItem(
     index: number,

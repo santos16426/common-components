@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 
 import { GridGallery } from "@/components/grid-gallery/GridGallery";
 import type {
@@ -16,7 +16,8 @@ import {
   ShowcaseSectionTitle,
   useShowcaseView,
 } from "@/components/showcase";
-import { useCopySnippet } from "@/hooks/use-copy-snippet";
+import { useShowcaseFullCopy } from "@/hooks/use-showcase-full-copy";
+import { buildGridGalleryExampleBlock } from "@/lib/showcase-copy/grid-gallery-clipboard";
 
 const DEFAULT_ITEMS: GridGalleryItem[] = [
   {
@@ -107,60 +108,15 @@ export default function GridGalleryShowcasePage() {
   const [edgeFade, setEdgeFade] = useState(true);
   const [cardBackgroundColor, setCardBackgroundColor] = useState("#1a1a1a");
 
-  const copySnippet = useCallback(() => {
-    const itemsLiteral = JSON.stringify(items, null, 2);
-    return [
-      `import { GridGallery } from "@/components/grid-gallery/GridGallery";`,
-      `import type { GridGalleryItem } from "@/components/grid-gallery/types";`,
-      ``,
-      `const items: GridGalleryItem[] = ${itemsLiteral};`,
-      ``,
-      `export function Example() {`,
-      `  return (`,
-      `    <GridGallery`,
-      `      items={items}`,
-      `      columnCount={${columnCount}}`,
-      `      gapPx={${gapPx}}`,
-      `      borderRadiusPx={${borderRadiusPx}}`,
-      `      gridWidthPercent={${gridWidthPercent}}`,
-      `      heightPx={${heightPx}}`,
-      `      showTitle={${showTitle}}`,
-      `      showDescription={${showDescription}}`,
-      `      overlayStyle="${overlayStyle}"`,
-      `      gradientColor="${gradientColor}"`,
-      `      gradientOpacityPercent={${gradientOpacityPercent}}`,
-      `      textColor="${textColor}"`,
-      `      imageHoverEffect="${imageHoverEffect}"`,
-      `      scrollDurationS={${scrollDurationS}}`,
-      `      scrollDirection="${scrollDirection}"`,
-      `      edgeFade={${edgeFade}}`,
-      `      cardBackgroundColor="${cardBackgroundColor}"`,
-      `    />`,
-      `  );`,
-      `}`,
-    ].join("\n");
-  }, [
-    items,
-    columnCount,
-    gapPx,
-    borderRadiusPx,
-    gridWidthPercent,
-    heightPx,
-    showTitle,
-    showDescription,
-    overlayStyle,
-    gradientColor,
-    gradientOpacityPercent,
-    textColor,
-    imageHoverEffect,
-    scrollDurationS,
-    scrollDirection,
-    edgeFade,
-    cardBackgroundColor,
-  ]);
+  const buildExampleBlock = useCallback(
+    () => buildGridGalleryExampleBlock(items),
+    [items],
+  );
 
-  const { copy, isCopied } = useCopySnippet(copySnippet);
-  const codeExample = useMemo(() => copySnippet(), [copySnippet]);
+  const { codeExample, copy, isCopied } = useShowcaseFullCopy(
+    "grid-gallery",
+    buildExampleBlock,
+  );
 
   function updateItem(
     index: number,

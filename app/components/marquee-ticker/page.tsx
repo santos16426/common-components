@@ -11,7 +11,8 @@ import {
   ShowcaseSectionTitle,
   useShowcaseView,
 } from "@/components/showcase";
-import { useCopySnippet } from "@/hooks/use-copy-snippet";
+import { useShowcaseFullCopy } from "@/hooks/use-showcase-full-copy";
+import { buildMarqueeTickerExampleBlock } from "@/lib/showcase-copy/marquee-ticker-clipboard";
 
 const FONT_STACKS = [
   { label: "Inter", value: "var(--font-inter), ui-sans-serif, sans-serif" },
@@ -59,61 +60,15 @@ export default function MarqueeTickerShowcasePage() {
     return f?.value ?? FONT_STACKS[0].value;
   }, [fontKey]);
 
-  const copySnippet = useCallback(() => {
-    const itemsLiteral = JSON.stringify(items, null, 2);
-    return [
-      `import { MarqueeTicker } from "@/components/marquee-ticker/MarqueeTicker";`,
-      ``,
-      `const items = ${itemsLiteral} as const;`,
-      ``,
-      `export function Example() {`,
-      `  return (`,
-      `    <MarqueeTicker`,
-      `      items={items}`,
-      `      separator={${JSON.stringify(separator)}}`,
-      `      durationSeconds={${durationSeconds}}`,
-      `      animationDirection="${animationDirection}"`,
-      `      textColor="${textColor}"`,
-      `      separatorColor="${separatorColor}"`,
-      `      edgeGradientColor="${edgeGradientColor}"`,
-      `      edgeFadeInnerStartPercent={${edgeFadeStart}}`,
-      `      edgeFadeInnerEndPercent={${edgeFadeEnd}}`,
-      `      fontFamily={${JSON.stringify(fontFamily)}}`,
-      `      fontWeight={${fontWeight}}`,
-      `      fontSizePx={${fontSizePx}}`,
-      `      lineHeight={${lineHeight}}`,
-      `      groupGapPx={${groupGapPx}}`,
-      `      separatorMarginLeftPx={${separatorMarginLeftPx}}`,
-      `      paddingBlockPx={${paddingBlockPx}}`,
-      `      pauseOnHover={${pauseOnHover}}`,
-      `      showEdgeGradient={${showEdgeGradient}}`,
-      `    />`,
-      `  );`,
-      `}`,
-    ].join("\n");
-  }, [
-    items,
-    separator,
-    durationSeconds,
-    animationDirection,
-    textColor,
-    separatorColor,
-    edgeGradientColor,
-    edgeFadeStart,
-    edgeFadeEnd,
-    fontFamily,
-    fontWeight,
-    fontSizePx,
-    lineHeight,
-    groupGapPx,
-    separatorMarginLeftPx,
-    paddingBlockPx,
-    pauseOnHover,
-    showEdgeGradient,
-  ]);
+  const buildExampleBlock = useCallback(
+    () => buildMarqueeTickerExampleBlock(items),
+    [items],
+  );
 
-  const { copy, isCopied } = useCopySnippet(copySnippet);
-  const codeExample = useMemo(() => copySnippet(), [copySnippet]);
+  const { codeExample, copy, isCopied } = useShowcaseFullCopy(
+    "marquee-ticker",
+    buildExampleBlock,
+  );
 
   function updateItem(index: number, value: string) {
     setItems((prev) => {

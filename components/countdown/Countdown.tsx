@@ -3,8 +3,52 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useMemo } from "react";
 import { useCountdownParts } from "./hooks/use-countdown-parts";
-import type { CountdownProps } from "./types";
 import styles from "./style.module.css";
+
+export interface CountdownLabels {
+  days: string;
+  hours: string;
+  minutes: string;
+  seconds: string;
+}
+
+export type CountdownVisualStyle = "cards" | "minimal";
+
+export type CountdownSeparatorVariant = "colon" | "pipe";
+
+export interface CountdownProps {
+  targetDateIso: string;
+  expiredMessage?: string;
+  labels?: CountdownLabels;
+  gapPx?: number;
+  showDays?: boolean;
+  showHours?: boolean;
+  showMinutes?: boolean;
+  showSeconds?: boolean;
+  showLabels?: boolean;
+  showSeparator?: boolean;
+  separatorVariant?: CountdownSeparatorVariant;
+  visualStyle?: CountdownVisualStyle;
+  fontFamily?: string;
+  fontWeight?: number;
+  wrapperBackground?: string;
+  cardBackground?: string;
+  numberColor?: string;
+  labelColor?: string;
+  accentColor?: string;
+  numberSizePx?: number;
+  labelSizePx?: number;
+  borderRadiusPx?: number;
+  wrapperPaddingPx?: number;
+  className?: string;
+}
+
+const DEFAULT_LABELS: CountdownLabels = {
+  days: "Days",
+  hours: "Hours",
+  minutes: "Minutes",
+  seconds: "Seconds",
+};
 
 function pad(num: number): string {
   return num.toString().padStart(2, "0");
@@ -18,28 +62,28 @@ interface UnitConfig {
 
 export function Countdown({
   targetDateIso,
-  expiredMessage,
-  labels,
-  gapPx,
-  showDays,
-  showHours,
-  showMinutes,
-  showSeconds,
-  showLabels,
-  showSeparator,
-  separatorVariant,
-  visualStyle,
-  fontFamily,
-  fontWeight,
-  wrapperBackground,
-  cardBackground,
-  numberColor,
-  labelColor,
-  accentColor,
-  numberSizePx,
-  labelSizePx,
-  borderRadiusPx,
-  wrapperPaddingPx,
+  expiredMessage = "Time's Up!",
+  labels = DEFAULT_LABELS,
+  gapPx = 8,
+  showDays = true,
+  showHours = true,
+  showMinutes = true,
+  showSeconds = true,
+  showLabels = true,
+  showSeparator = false,
+  separatorVariant = "colon",
+  visualStyle = "cards",
+  fontFamily = "var(--font-inter), ui-sans-serif, sans-serif",
+  fontWeight = 700,
+  wrapperBackground = "transparent",
+  cardBackground = "#111111",
+  numberColor = "#FFFFFF",
+  labelColor = "#888888",
+  accentColor = "#FF00CC",
+  numberSizePx = 48,
+  labelSizePx = 12,
+  borderRadiusPx = 12,
+  wrapperPaddingPx = 40,
   className = "",
 }: CountdownProps) {
   const targetMs = useMemo(() => {

@@ -2,7 +2,8 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { AnimatedText } from "@/components/animated-text/AnimatedText";
-import { useCopySnippet } from "@/hooks/use-copy-snippet";
+import { useShowcaseFullCopy } from "@/hooks/use-showcase-full-copy";
+import { buildAnimatedTextExampleBlock } from "@/lib/showcase-copy/animated-text-clipboard";
 import {
   ConfigContainer,
   LivePreviewContainer,
@@ -81,51 +82,16 @@ export default function AnimatedTextShowcasePage() {
 
   const cycleIntervalMs = Math.round(cycleIntervalS * 1000);
 
-  const copySnippet = useCallback(() => {
-    const lines = [
-      `import { AnimatedText } from "@/components/animated-text/AnimatedText";`,
-      ``,
-      `export function Example() {`,
-      `  return (`,
-      `    <AnimatedText`,
-      `      prefix="${prefix.replace(/"/g, '\\"')}"`,
-      `      suffix="${suffix.replace(/"/g, '\\"')}"`,
-      `      words={${JSON.stringify(words)}}`,
-      `      textColor="${textColor}"`,
-      `      highlightColor="${highlightColor}"`,
-      `      alignment="${alignment}"`,
-      `      animationType="${animationType}"`,
-      `      cycleIntervalMs={${cycleIntervalMs}}`,
-      `      animationDurationS={${animationDurationS}}`,
-      `      easing={${JSON.stringify(easing)}}`,
-      `      fontFamily={${JSON.stringify(fontFamily)}}`,
-      `      fontWeight={${fontWeight}}`,
-      `      fontSizePx={${fontSizePx}}`,
-      `    />`,
-      `  );`,
-      `}`,
-    ];
-    return lines.join("\n");
-  }, [
-    prefix,
-    suffix,
-    words,
-    textColor,
-    highlightColor,
-    alignment,
-    cycleIntervalMs,
-    animationDurationS,
-    fontWeight,
-    fontSizePx,
-    fontFamily,
-    animationType,
-    easing,
-  ]);
+  const buildExampleBlock = useCallback(
+    () => buildAnimatedTextExampleBlock({ words, prefix, suffix }),
+    [words, prefix, suffix],
+  );
 
-  const { copy, isCopied } = useCopySnippet(copySnippet);
+  const { codeExample, copy, isCopied } = useShowcaseFullCopy(
+    "animated-text",
+    buildExampleBlock,
+  );
   const { view } = useShowcaseView();
-
-  const codeExample = useMemo(() => copySnippet(), [copySnippet]);
 
   function updateWordAt(index: number, value: string) {
     setWords((prev) => {
